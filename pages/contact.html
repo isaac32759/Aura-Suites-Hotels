@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Reservations — Aura Suites Hotels</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">
+      <span>Aura Suites</span>
+      <span>Hotels & Residences</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="restaurant.html">Restaurant</a></li>
+      <li><a href="gym.html">Gym</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-nav">
+    <a href="../index.html">Home</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html">Book Now</a>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-tag">Reach Us</div>
+      <h1>Contact & <em>Reservations</em></h1>
+    </div>
+  </div>
+
+  <section>
+    <div class="contact-grid">
+      <!-- LEFT SIDE -->
+      <div class="reveal">
+        <div class="contact-info-block">
+          <div class="contact-info-label">Address</div>
+          <div class="contact-info-value">3 Luxury Boulevard<br>Victoria Island, Lagos<br>Nigeria</div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Phone</div>
+          <div class="contact-info-value"><a href="tel:+2348000000000" style="color:var(--gold);text-decoration:none;">+234 800 000 0000</a></div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value"><a href="mailto:hello@aurasuites.ng" style="color:var(--gold);text-decoration:none;">hello@aurasuites.ng</a></div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Reception Hours</div>
+          <div class="contact-info-value">24 Hours, 7 Days a Week</div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Check-in / Check-out</div>
+          <div class="contact-info-value">Check-in: 2:00 PM<br>Check-out: 12:00 PM</div>
+        </div>
+
+        <!-- MAP PLACEHOLDER -->
+        <div style="margin-top:40px;background:var(--dark-card);border:1px solid rgba(201,168,76,0.15);height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+          <div style="font-size:32px;">📍</div>
+          <p style="font-size:11px;letter-spacing:2px;color:var(--text-muted);text-align:center;">3 Luxury Boulevard<br>Victoria Island, Lagos</p>
+          <a href="https://maps.google.com" target="_blank" style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);text-decoration:none;">Get Directions →</a>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="contact-form reveal">
+        <div class="section-tag" style="margin-bottom:30px;">Make a Reservation</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input id="first-name" type="text" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input id="last-name" type="text" placeholder="Doe" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input id="email-address" type="email" placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input id="tel-no" type="tel" placeholder="+234 800 000 0000" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" />
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Room Type</label>
+            <select>
+              <option value="">Select a room type</option>
+              <option>Presidential Suite</option>
+              <option>Executive Suite</option>
+              <option>Deluxe King Room</option>
+              <option>Deluxe Twin Room</option>
+              <option>Classic King Room</option>
+              <option>Classic Twin Room</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5+ Guests</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Let us know if you have any special requirements, dietary needs, or preferences..."></textarea>
+        </div>
+          <button class="btn-primary" id="submit-booking-btn" type="button" style="width:100%;margin-top:10px;"> 
+            Submit Reservation Request
+          </button>
+
+        <p style="font-size:11px;color:var(--text-muted);margin-top:16px;line-height:1.8;text-align:center;">
+          Our reservations team will confirm your booking within 24 hours.<br>
+          Prefer to speak with us directly? <a href="https://wa.me/2348000000000" target="_blank" style="color:var(--gold);">Chat on WhatsApp</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Aura Suites</div>
+        <div class="footer-brand-sub">Hotels & Residences</div>
+        <p class="footer-desc">Where world-class luxury meets Nigerian hospitality.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms & Suites</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="restaurant.html">Restaurant</a></li>
+          <li><a href="gym.html">Fitness Centre</a></li>
+          <li><a href="#">Spa</a></li>
+          <li><a href="#">Events</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact Us</h4>
+        <p>3 Luxury Boulevard<br>Victoria Island, Lagos</p><br>
+        <a href="tel:+2348000000000">+234 800 000 0000</a><br>
+        <a href="mailto:hello@aurasuites.ng">hello@aurasuites.ng</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Aura Suites Hotels & Residences.</div>
+      <div class="footer-socials">
+        <a href="#">f</a><a href="#">in</a><a href="#">ig</a><a href="#">𝕏</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-btn" href="https://wa.me/2347034392435?text=Hello%20Aura%20Suites!" target="_blank" rel="noopener noreferrer">
+    <div class="whatsapp-tooltip">Chat with our concierge</div>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <script type="module" src="../js/firebase.js"></script>
+  <script src="../js/main.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Aura Suites Hotels</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --gold: #B8932A;
+            --dark: #1a1208;
+            --cream: #faf8f4;
+            --cream-2: #f3efe7;
+            --text: #1a1a1a;
+            --muted: #888;
+            --border: rgba(184, 147, 42, 0.2);
+            --green: #2ecc71;
+            --orange: #f39c12;
+            --red: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--text);
+        }
+
+        /* ── LOGIN SCREEN ── */
+        .login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .login-box {
+            background: #fff;
+            padding: 60px 50px;
+            width: 400px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .login-sub {
+            font-size: 9px;
+            letter-spacing: 4px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .login-box input {
+            width: 100%;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            outline: none;
+            margin-bottom: 14px;
+            transition: border 0.3s;
+        }
+
+        .login-box input:focus {
+            border-color: var(--gold);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #d4af5a;
+        }
+
+        .login-error {
+            color: var(--red);
+            font-size: 11px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            background: var(--dark);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .topbar-user {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(184, 147, 42, 0.3);
+            color: var(--gold);
+            padding: 8px 20px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logout-btn:hover {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        /* ── DASHBOARD BODY ── */
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* ── STATS CARDS ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.4s;
+        }
+
+        .stat-card:hover::after {
+            width: 100%;
+        }
+
+        .stat-card-label {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .stat-card-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-card-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* ── FILTERS ── */
+        .filters-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 20px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+        }
+
+        .search-input {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 9px 16px;
+            font-size: 11px;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+            width: 220px;
+            margin-left: auto;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold);
+        }
+
+        /* ── TABLE ── */
+        .table-wrap {
+            background: #fff;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 400;
+        }
+
+        .table-count {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 2px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            background: var(--cream);
+        }
+
+        thead th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: var(--cream);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody td {
+            padding: 16px 20px;
+            font-size: 12px;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .td-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+        }
+
+        .td-muted {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* ── STATUS BADGES ── */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .badge-paid {
+            background: rgba(46, 204, 113, 0.12);
+            color: #27ae60;
+        }
+
+        .badge-pending {
+            background: rgba(243, 156, 18, 0.12);
+            color: #e67e22;
+        }
+
+        .badge-confirmed {
+            background: rgba(52, 152, 219, 0.12);
+            color: #2980b9;
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .empty-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        /* ── LOADING ── */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--border);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard {
+                padding: 20px;
+            }
+
+            .topbar {
+                padding: 16px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-box">
+            <div class="login-logo">Aura Suites</div>
+            <div class="login-sub">Admin Dashboard</div>
+            <input type="email" id="admin-email" placeholder="Admin Email" />
+            <input type="password" id="admin-password" placeholder="Password" />
+            <button class="login-btn" onclick="adminLogin()">Sign In</button>
+            <div class="login-error" id="login-error">Invalid email or password</div>
+        </div>
+    </div>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-logo">Aura Suites · Admin</div>
+        <div class="topbar-right">
+            <div class="topbar-user" id="admin-user-display"></div>
+            <button class="logout-btn" onclick="adminLogout()">Sign Out</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+        <!-- STATS -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-card-label">Total Bookings</div>
+                <div class="stat-card-value" id="stat-total">—</div>
+                <div class="stat-card-sub">All time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-label">Paid Bookings</div>
+                <div class="stat-card-value" id="stat-paid">—</div>
+                <div class="stat-card-sub">Confirmed payments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-label">Pending</div>
+                <div class="stat-card-value" id="stat-pending">—</div>
+                <div class="stat-card-sub">Awaiting payment</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-label">Total Revenue</div>
+                <div class="stat-card-value" id="stat-revenue">—</div>
+                <div class="stat-card-sub">From paid bookings</div>
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filters-row">
+            <button class="filter-btn active" onclick="filterBookings('all',    this)">All</button>
+            <button class="filter-btn" onclick="filterBookings('paid',   this)">Paid</button>
+            <button class="filter-btn" onclick="filterBookings('pending',this)">Pending</button>
+            <input class="search-input" type="text" id="search-input" placeholder="Search by name or email..."
+                oninput="searchBookings(this.value)" />
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-wrap">
+            <div class="table-header">
+                <div class="table-title">All Reservations</div>
+                <div class="table-count" id="table-count">Loading...</div>
+            </div>
+
+            <div id="table-body">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    Loading bookings...
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FIREBASE -->
+    <script type="module">
+        import { initializeApp }
+            from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, orderBy, query }
+            from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+            from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // ── YOUR FIREBASE CONFIG ──
+        const firebaseConfig = {
+            apiKey: 'AIzaSyCHZjlgck_8le7eJFAta_Niq9NuetELRjQ',
+            authDomain: 'aura-suites-hotels.firebaseapp.com',
+            projectId: 'aura-suites-hotels',
+            storageBucket: 'aura-suites-hotels.firebasestorage.app',
+            messagingSenderId: '324198212615',
+            appId: '1:324198212615:web:40800c9a563c235c93b6a2'
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // ── ALL BOOKINGS STORED HERE ──
+        let allBookings = [];
+        let filteredBookings = [];
+
+        // ── ADMIN LOGIN ──
+        window.adminLogin = async function () {
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const errEl = document.getElementById('login-error');
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                errEl.style.display = 'none';
+            } catch (err) {
+                errEl.style.display = 'block';
+                console.error('Login error:', err);
+            }
+        };
+
+        // ── ADMIN LOGOUT ──
+        window.adminLogout = async function () {
+            await signOut(auth);
+        };
+
+        // ── WATCH AUTH STATE ──
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Logged in — hide login screen and load bookings
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('admin-user-display').textContent = user.email;
+                loadBookings();
+            } else {
+                // Logged out — show login screen
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('table-body').innerHTML = '<div class="loading"><div class="spinner"></div>Loading...</div>';
+            }
+        });
+
+        // ── LOAD ALL BOOKINGS FROM FIREBASE ──
+        async function loadBookings() {
+            try {
+                const q = query(collection(db, 'bookings'), orderBy('createdAt', 'desc'));
+                const snapshot = await getDocs(q);
+                allBookings = [];
+
+                snapshot.forEach(doc => {
+                    allBookings.push({ id: doc.id, ...doc.data() });
+                });
+
+                filteredBookings = [...allBookings];
+
+                updateStats();
+                renderTable(filteredBookings);
+
+                console.log('✅ Loaded', allBookings.length, 'bookings');
+            } catch (err) {
+                console.error('Error loading bookings:', err);
+                document.getElementById('table-body').innerHTML =
+                    '<div class="empty-state"><div class="empty-icon">⚠️</div><div class="empty-title">Error loading bookings</div><p>' + err.message + '</p></div>';
+            }
+        }
+
+        // ── UPDATE STAT CARDS ──
+        function updateStats() {
+            const total = allBookings.length;
+            const paid = allBookings.filter(b => b.status === 'paid').length;
+            const pending = allBookings.filter(b => b.status === 'pending').length;
+            const revenue = allBookings
+                .filter(b => b.status === 'paid')
+                .reduce((sum, b) => sum + (b.totalAmount || 0), 0);
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-paid').textContent = paid;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-revenue').textContent =
+                revenue > 0 ? '₦' + revenue.toLocaleString() : '₦0';
+        }
+
+        // ── RENDER TABLE ──
+        window.renderTable = function (bookings) {
+            const container = document.getElementById('table-body');
+            document.getElementById('table-count').textContent =
+                bookings.length + ' booking' + (bookings.length !== 1 ? 's' : '');
+
+            if (bookings.length === 0) {
+                container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <div class="empty-title">No bookings found</div>
+            <p>No reservations match your search</p>
+          </div>`;
+                return;
+            }
+
+            // Format date helper
+            function fmtDate(str) {
+                if (!str) return '—';
+                return new Date(str).toLocaleDateString('en-GB', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                });
+            }
+
+            const rows = bookings.map(b => {
+                const statusClass = b.status === 'paid'
+                    ? 'badge-paid'
+                    : b.status === 'confirmed'
+                        ? 'badge-confirmed'
+                        : 'badge-pending';
+
+                return `
+          <tr>
+            <td>
+              <div class="td-name">${b.firstName || ''} ${b.lastName || ''}</div>
+              <div class="td-muted">${b.email || '—'}</div>
+            </td>
+            <td>${b.phone || '—'}</td>
+            <td>${b.roomType || b.roomSelected || '—'}</td>
+            <td>
+              <div>${fmtDate(b.checkin)}</div>
+              <div class="td-muted">to ${fmtDate(b.checkout)}</div>
+            </td>
+            <td>${b.totalNights || '—'} night(s)</td>
+            <td style="font-family:'Cormorant Garamond',serif;font-size:16px;color:#B8932A;">
+              ${b.totalAmount ? '₦' + Number(b.totalAmount).toLocaleString() : '—'}
+            </td>
+            <td><span class="badge ${statusClass}">${b.status || 'pending'}</span></td>
+            <td class="td-muted">${b.bookingRef || '—'}</td>
+            <td class="td-muted">${fmtDate(b.createdAt?.toDate ? b.createdAt.toDate() : b.createdAt)}</td>
+          </tr>`;
+            }).join('');
+
+            container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Guest</th>
+              <th>Phone</th>
+              <th>Room</th>
+              <th>Dates</th>
+              <th>Nights</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Ref</th>
+              <th>Booked On</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+        };
+
+        // ── FILTER BY STATUS ──
+        window.filterBookings = function (status, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            filteredBookings = status === 'all'
+                ? [...allBookings]
+                : allBookings.filter(b => b.status === status);
+
+            // Re-apply search if active
+            const searchVal = document.getElementById('search-input').value;
+            if (searchVal) {
+                searchBookings(searchVal);
+            } else {
+                renderTable(filteredBookings);
+            }
+        };
+
+        // ── SEARCH ──
+        window.searchBookings = function (query) {
+            const q = query.toLowerCase();
+            const results = filteredBookings.filter(b =>
+                (b.firstName || '').toLowerCase().includes(q) ||
+                (b.lastName || '').toLowerCase().includes(q) ||
+                (b.email || '').toLowerCase().includes(q) ||
+                (b.bookingRef || '').toLowerCase().includes(q) ||
+                (b.roomType || '').toLowerCase().includes(q)
+            );
+            renderTable(results);
+        };
+    </script>
+
+</body>
+
+</html>

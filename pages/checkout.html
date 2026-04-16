@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout — Aura Suites Hotels</title>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" />
+    <style>
+        :root {
+            --gold: #B8932A;
+            --gold-light: #d4af5a;
+            --cream: #faf8f4;
+            --cream-2: #f3efe7;
+            --dark: #1a1208;
+            --text: #1a1a1a;
+            --text-muted: #888;
+            --border: rgba(184, 147, 42, 0.2);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+        }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .topbar-logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .topbar-logo span:first-child {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .topbar-logo span:last-child {
+            font-size: 8px;
+            letter-spacing: 5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .topbar-steps {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .step.active {
+            color: var(--gold);
+        }
+
+        .step.done {
+            color: var(--text-muted);
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .step.active .step-num {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .step-divider {
+            width: 30px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .topbar-back {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .topbar-back:hover {
+            color: var(--gold);
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .checkout-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* ── LEFT PANEL ── */
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .section-label {
+            font-size: 9px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 36px;
+            position: relative;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+
+        /* ── ROOM CARD ── */
+        .room-preview {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .room-img-wrap {
+            position: relative;
+            height: 150px;
+            overflow: hidden;
+        }
+
+        .room-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.92);
+            transition: transform 0.6s ease;
+        }
+
+        .room-img-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--gold);
+            color: #fff;
+            font-size: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+        }
+
+        .room-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .room-type-tag {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .room-name-big {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 300;
+            line-height: 1.2;
+            color: var(--text);
+        }
+
+        .room-features {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .room-feat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .room-change {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 1px;
+            transition: var(--transition);
+            align-self: flex-start;
+            margin-top: 4px;
+        }
+
+        .room-change:hover {
+            color: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        /* ── DATE CARD ── */
+        .dates-grid {
+            display: grid;
+            grid-template-columns: 1fr 60px 1fr;
+            gap: 0;
+            align-items: center;
+        }
+
+        .date-block {
+            padding: 20px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .date-block:hover,
+        .date-block:focus-within {
+            border-color: var(--gold);
+            background: #fff;
+        }
+
+        .date-block-label {
+            font-size: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .date-block input {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: var(--text);
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .date-block input::-webkit-calendar-picker-indicator {
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .dates-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 18px;
+            height: 100%;
+        }
+
+        .nights-badge {
+            grid-column: 1 / -1;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nights-pill {
+            background: var(--gold);
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+        }
+
+        .nights-text {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ── GUESTS ── */
+        .guests-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .guests-row:last-child {
+            border-bottom: none;
+        }
+
+        .guests-label {
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .guests-sublabel {
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .guests-counter {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .counter-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            background: transparent;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .counter-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .counter-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--text);
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* ── GUEST INFO FORM ── */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 13px 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            outline: none;
+            transition: var(--transition);
+            appearance: none;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            border-color: var(--gold);
+            background: #fff;
+        }
+
+        .form-field select option {
+            background: #fff;
+        }
+
+        .form-field textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ── RIGHT PANEL (ORDER SUMMARY) ── */
+        .right-panel {
+            position: sticky;
+            top: 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .summary-card {
+            background: var(--dark);
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184, 147, 42, 0.12) 0%, transparent 70%);
+        }
+
+        .summary-heading {
+            font-size: 9px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-heading::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        /* Room image in summary */
+        .summary-room-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 20px;
+            filter: brightness(0.75) sepia(15%);
+        }
+
+        .summary-room-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 300;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .summary-room-type {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 20px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 14px;
+        }
+
+        .summary-row-label {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .summary-row-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .summary-nights-block {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(184, 147, 42, 0.2);
+            padding: 16px 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .snb-left {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 1px;
+        }
+
+        .snb-nights {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .snb-label {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 8px;
+        }
+
+        .summary-total-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .summary-total-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 300;
+            color: var(--gold);
+        }
+
+        .summary-total-sub {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            text-align: right;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* ── PAY BUTTON ── */
+        .pay-btn {
+            width: 100%;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pay-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .pay-btn:hover::before {
+            transform: translateX(0);
+        }
+
+        .pay-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 30px rgba(184, 147, 42, 0.4);
+        }
+
+        .pay-btn:active {
+            transform: translateY(0);
+        }
+
+        .pay-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+            margin-top: 14px;
+        }
+
+        .secure-note svg {
+            width: 12px;
+            height: 12px;
+            fill: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ── PROMO CODE ── */
+        .promo-wrap {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 20px 24px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .promo-input {
+            flex: 1;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .promo-input:focus {
+            border-color: var(--gold);
+            background: #fff;
+        }
+
+        .promo-input::placeholder {
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        .promo-btn {
+            background: var(--dark);
+            color: var(--gold);
+            border: none;
+            padding: 11px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .promo-btn:hover {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        /* ── POLICY NOTE ── */
+        .policy-note {
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            padding: 0 4px;
+        }
+
+        .policy-note a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .policy-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── SUCCESS MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 18, 8, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: #fff;
+            max-width: 460px;
+            width: 90%;
+            padding: 60px 50px;
+            text-align: center;
+            position: relative;
+            transform: translateY(30px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.show .modal {
+            transform: translateY(0);
+        }
+
+        .modal-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+        }
+
+        .modal-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: #fff;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 300;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .modal-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 2;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-ref {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: var(--gold);
+            letter-spacing: 4px;
+            border: 1px solid var(--border);
+            padding: 14px 30px;
+            display: inline-block;
+            margin-bottom: 32px;
+        }
+
+        .modal-close {
+            background: var(--dark);
+            color: var(--gold);
+            border: none;
+            padding: 14px 36px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .checkout-wrapper {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+
+            .right-panel {
+                position: static;
+            }
+
+            .topbar {
+                padding: 16px 20px;
+            }
+
+            .topbar-steps {
+                display: none;
+            }
+
+            .room-preview {
+                grid-template-columns: 1fr;
+            }
+
+            .room-img-wrap {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-field.full {
+                grid-column: 1;
+            }
+
+            .dates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dates-arrow {
+                display: none;
+            }
+
+            .summary-card {
+                padding: 24px;
+            }
+
+            .modal {
+                padding: 40px 24px;
+            }
+        }
+
+        /* ── LOAD ANIMATION ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .fade-in:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .fade-in:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .fade-in:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <a href="../index.html" class="topbar-logo">
+            <span>Aura Suites</span>
+            <span>Hotels & Residences</span>
+        </a>
+
+        <div class="topbar-steps">
+            <div class="step done">
+                <div class="step-num">✓</div>
+                <span>Select Room</span>
+            </div>
+            <div class="step-divider"></div>
+            <div class="step active">
+                <div class="step-num">2</div>
+                <span>Checkout</span>
+            </div>
+            <div class="step-divider"></div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <span>Confirmation</span>
+            </div>
+        </div>
+
+        <a href="../pages/rooms.html" class="topbar-back">
+            ← Back to Rooms
+        </a>
+    </header>
+
+    <!-- MAIN -->
+    <div class="checkout-wrapper">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+
+            <!-- Room Selected -->
+            <div class="card fade-in">
+                <div class="section-label">Your Selection</div>
+                <div class="room-preview">
+                    <div class="room-img-wrap">
+                        <img id="room-image"
+                            src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80"
+                            alt="Selected Room" />
+                        <div class="room-badge" id="room-badge">Signature</div>
+                    </div>
+                    <div class="room-details">
+                        <div class="room-type-tag" id="room-type-tag">Signature Suite</div>
+                        <div class="room-name-big" id="room-name-display">Presidential Suite</div>
+                        <div class="room-features">
+                            <span class="room-feat">🛏️ King Bed</span>
+                            <span class="room-feat">📐 120 m²</span>
+                            <span class="room-feat">🛁 Jacuzzi</span>
+                            <span class="room-feat">🌆 City View</span>
+                        </div>
+                        <a href="../pages/rooms.html" class="room-change">Change Room</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stay Dates -->
+            <div class="card fade-in">
+                <div class="section-label">Dates of Stay</div>
+                <div class="dates-grid">
+                    <div class="date-block">
+                        <div class="date-block-label">Check-in</div>
+                        <input type="date" id="checkin" onchange="calculateStay()" />
+                    </div>
+                    <div class="dates-arrow">→</div>
+                    <div class="date-block">
+                        <div class="date-block-label">Check-out</div>
+                        <input type="date" id="checkout" onchange="calculateStay()" />
+                    </div>
+                    <div class="nights-badge">
+                        <div class="nights-pill" id="nights-pill">0 Nights</div>
+                        <div class="nights-text" id="nights-text">Please select your check-in and check-out dates</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guests -->
+            <div class="card fade-in">
+                <div class="section-label">Guests</div>
+                <div class="guests-row">
+                    <div>
+                        <div class="guests-label">Adults</div>
+                        <div class="guests-sublabel">Age 18+</div>
+                    </div>
+                    <div class="guests-counter">
+                        <button class="counter-btn" onclick="adjustGuests('adults', -1)">−</button>
+                        <div class="counter-val" id="adults-val">2</div>
+                        <button class="counter-btn" onclick="adjustGuests('adults', 1)">+</button>
+                    </div>
+                </div>
+                <div class="guests-row">
+                    <div>
+                        <div class="guests-label">Children</div>
+                        <div class="guests-sublabel">Age 2–17</div>
+                    </div>
+                    <div class="guests-counter">
+                        <button class="counter-btn" onclick="adjustGuests('children', -1)">−</button>
+                        <div class="counter-val" id="children-val">0</div>
+                        <button class="counter-btn" onclick="adjustGuests('children', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guest Info -->
+            <div class="card fade-in">
+                <div class="section-label">Guest Information</div>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>First Name</label>
+                        <input type="text" id="field-firstname" placeholder="Enter first name" />
+                    </div>
+                    <div class="form-field">
+                        <label>Last Name</label>
+                        <input type="text" id="field-lastname" placeholder="Enter last name" />
+                    </div>
+                    <div class="form-field">
+                        <label>Email Address</label>
+                        <input type="email" id="field-email" placeholder="your@email.com" />
+                    </div>
+                    <div class="form-field">
+                        <label>Phone Number</label>
+                        <input type="tel" id="field-phone" placeholder="+234 800 000 0000" />
+                    </div>
+                    <div class="form-field">
+                        <label>Nationality</label>
+                        <select id="field-nationality">
+                            <option value="">Select country</option>
+                            <option>Nigeria</option>
+                            <option>Ghana</option>
+                            <option>United Kingdom</option>
+                            <option>United States</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>ID Type</label>
+                        <select id="field-idtype">
+                            <option value="">Select ID</option>
+                            <option>National ID</option>
+                            <option>International Passport</option>
+                            <option>Driver's Licence</option>
+                        </select>
+                    </div>
+                    <div class="form-field full">
+                        <label>Special Requests (Optional)</label>
+                        <textarea id="field-requests" placeholder="Early check-in, room preferences, dietary requirements…"></textarea>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL: ORDER SUMMARY -->
+        <div class="right-panel">
+
+            <div class="summary-card">
+                <div class="summary-heading">Booking Summary</div>
+
+                <!-- Room image in summary -->
+                <img class="summary-room-img" id="summary-room-img"
+                    src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="Room Preview" />
+
+                <div class="summary-room-name" id="summary-room-name">Presidential Suite</div>
+                <div class="summary-room-type" id="summary-room-type">Signature Suite · Aura Suites Lagos</div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span class="summary-row-label">Check-in</span>
+                    <span class="summary-row-val" id="summary-checkin">—</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-row-label">Check-out</span>
+                    <span class="summary-row-val" id="summary-checkout">—</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-row-label">Guests</span>
+                    <span class="summary-row-val" id="summary-guests">2 Adults</span>
+                </div>
+
+                <div class="summary-nights-block">
+                    <div class="snb-left">Total Stay</div>
+                    <div style="text-align:right;">
+                        <div class="snb-nights" id="summary-nights">0</div>
+                        <div class="snb-label">Nights</div>
+                    </div>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span class="summary-row-label" id="rate-label">Rate per night</span>
+                    <span class="summary-row-val" id="summary-rate">₦180,000</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-row-label">VAT (7.5%)</span>
+                    <span class="summary-row-val" id="summary-vat">₦0</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-row-label">Service Charge</span>
+                    <span class="summary-row-val" id="summary-service">₦0</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-total-row">
+                    <div class="summary-total-label">Total</div>
+                    <div>
+                        <div class="summary-total-val" id="summary-total">₦0</div>
+                    </div>
+                </div>
+                <div class="summary-total-sub" id="summary-total-sub">Select dates to see total</div>
+
+                <button class="pay-btn" onclick="handlePayment()">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" />
+                    </svg>
+                    Make Payment
+                </button>
+
+                <div class="secure-note">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+                    </svg>
+                    256-bit SSL Secured Payment
+                </div>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="promo-wrap">
+                <input class="promo-input" type="text" placeholder="Promo / Voucher Code" id="promo-input" />
+                <button class="promo-btn" onclick="applyPromo()">Apply</button>
+            </div>
+
+            <!-- Policy -->
+            <p class="policy-note">
+                By completing your booking you agree to Aura Suites'
+                <a href="#">Terms & Conditions</a> and <a href="#">Cancellation Policy</a>.
+                Free cancellation up to 48 hours before check-in.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+                </svg>
+            </div>
+            <div class="modal-title">Booking Confirmed!</div>
+            <p class="modal-sub">
+                Thank you for choosing Aura Suites Hotels.<br>
+                A confirmation has been sent to your email.<br>
+                We look forward to welcoming you.
+            </p>
+            <div class="modal-ref" id="booking-ref">ASH-000000</div>
+            <button class="modal-close" onclick="closeModal()">Return to Homepage</button>
+        </div>
+    </div>
+    <script src="../js/paystack.js"></script>
+    <script src="../js/email.js"></script>
+    <script>
+  // ── ROOM DATA ──
+  const rooms = {
+    presidential: {
+      name : 'Presidential Suite',
+      type : 'Signature Suite',
+      badge: 'Signature',
+      price: 180000,
+      img  : 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80'
+    },
+    executive: {
+      name : 'Executive Suite',
+      type : 'Executive Suite',
+      badge: 'Executive',
+      price: 120000,
+      img  : 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=700&q=80'
+    },
+    deluxe: {
+      name : 'Deluxe King Room',
+      type : 'Deluxe Room',
+      badge: 'Deluxe',
+      price: 65000,
+      img  : 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80'
+    },
+    classic: {
+      name : 'Classic Twin Room',
+      type : 'Classic Room',
+      badge: 'Classic',
+      price: 45000,
+      img  : 'https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=700&q=80'
+    }
+  };
+
+  // ── LOAD ROOM FROM URL ──
+  function loadRoom() {
+    const params  = new URLSearchParams(window.location.search);
+    const roomKey = params.get('room') || 'presidential';
+    const room    = rooms[roomKey] || rooms['presidential'];
+    window.currentRoom = room;
+
+    document.getElementById('room-image').src                = room.img;
+    document.getElementById('summary-room-img').src          = room.img;
+    document.getElementById('room-badge').textContent        = room.badge;
+    document.getElementById('room-type-tag').textContent     = room.type;
+    document.getElementById('room-name-display').textContent = room.name;
+    document.getElementById('summary-room-name').textContent = room.name;
+    document.getElementById('summary-room-type').textContent = room.type + ' · Aura Suites Lagos';
+    document.getElementById('summary-rate').textContent      = '₦' + room.price.toLocaleString();
+
+    console.log('✅ Room loaded:', room.name);
+  }
+
+  // ── LOAD GUEST DATA FROM LOCALSTORAGE ──
+  function loadGuestData() {
+    const raw = localStorage.getItem('aura_guest_data');
+    console.log('RAW DATA:', raw);
+
+    if (!raw) {
+      console.warn('No guest data found');
+      return;
+    }
+
+    const data = JSON.parse(raw);
+    console.log('Guest data:', data);
+
+    // Safe fill helper
+    function fill(id, value) {
+      const el = document.getElementById(id);
+      if (el && value !== undefined && value !== null && value !== '') {
+        el.value = value;
+        console.log('✅ Filled #' + id + ' =', value);
+      } else if (!el) {
+        console.error('❌ Element not found: #' + id);
+      } else {
+        console.warn('⚠️ Empty value for #' + id);
+      }
+    }
+
+    // Fill guest info fields
+    fill('field-firstname', data.firstName);
+    fill('field-lastname',  data.lastName);
+    fill('field-email',     data.email);
+    fill('field-phone',     data.phone);
+    fill('field-requests',  data.requests);
+
+    // Fill date fields
+    fill('checkin',  data.checkin);
+    fill('checkout', data.checkout);
+
+    // Update summary dates display
+    function formatDate(str) {
+      if (!str) return '—';
+      return new Date(str).toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'short', year: 'numeric'
+      });
+    }
+
+    const ciEl = document.getElementById('summary-checkin');
+    const coEl = document.getElementById('summary-checkout');
+    if (ciEl) ciEl.textContent = formatDate(data.checkin);
+    if (coEl) coEl.textContent = formatDate(data.checkout);
+
+    // Update guest summary text
+    const guestEl = document.getElementById('summary-guests');
+    if (guestEl && data.guests) guestEl.textContent = data.guests;
+
+    // Store booking ID for payment confirmation
+    window.currentBookingId = data.bookingId || null;
+    console.log('✅ Booking ID stored:', window.currentBookingId);
+  }
+
+  // ── CALCULATE STAY & PRICES ──
+  function calculateStay() {
+    const ciVal = document.getElementById('checkin').value;
+    const coVal = document.getElementById('checkout').value;
+    const room  = window.currentRoom;
+
+    if (!ciVal || !coVal || !room) {
+      document.getElementById('nights-pill').textContent     = '0 Nights';
+      document.getElementById('nights-text').textContent     = 'Please select your check-in and check-out dates';
+      document.getElementById('summary-nights').textContent  = '0';
+      document.getElementById('summary-vat').textContent     = '₦0';
+      document.getElementById('summary-service').textContent = '₦0';
+      document.getElementById('summary-total').textContent   = '₦0';
+      document.getElementById('summary-total-sub').textContent = 'Select dates to see total';
+      window.totalNights = 0;
+      window.totalAmount = 0;
+      return;
+    }
+
+    const ci     = new Date(ciVal);
+    const co     = new Date(coVal);
+    const nights = Math.max(0, Math.round((co - ci) / (1000 * 60 * 60 * 24)));
+
+    document.getElementById('nights-pill').textContent    = nights + (nights === 1 ? ' Night' : ' Nights');
+    document.getElementById('summary-nights').textContent = nights;
+
+    if (nights <= 0) {
+      document.getElementById('nights-text').textContent      = 'Check-out must be after check-in';
+      document.getElementById('summary-total-sub').textContent = 'Invalid dates';
+      window.totalNights = 0;
+      window.totalAmount = 0;
+      return;
+    }
+
+    document.getElementById('nights-text').textContent =
+      nights + ' night' + (nights !== 1 ? 's' : '') + ' at Aura Suites';
+
+    // Calculate costs
+    const subtotal = room.price * nights;
+    const vat      = Math.round(subtotal * 0.075);
+    const service  = 5000;
+    const total    = subtotal + vat + service;
+
+    document.getElementById('summary-rate').textContent      = '₦' + room.price.toLocaleString();
+    document.getElementById('summary-vat').textContent       = '₦' + vat.toLocaleString();
+    document.getElementById('summary-service').textContent   = '₦' + service.toLocaleString();
+    document.getElementById('summary-total').textContent     = '₦' + total.toLocaleString();
+    document.getElementById('summary-total-sub').textContent =
+      'For ' + nights + ' night' + (nights !== 1 ? 's' : '') + ' including all charges';
+
+    window.totalNights = nights;
+    window.totalAmount = total;
+
+    console.log('✅ Price calculated — Nights:', nights, '| Total: ₦' + total.toLocaleString());
+  }
+
+  // ── GUEST COUNTERS ──
+  const guestCounts = { adults: 2, children: 0 };
+
+  function adjustGuests(type, delta) {
+    if (type === 'adults') {
+      guestCounts.adults = Math.max(1, Math.min(8, guestCounts.adults + delta));
+      document.getElementById('adults-val').textContent = guestCounts.adults;
+    } else {
+      guestCounts.children = Math.max(0, Math.min(6, guestCounts.children + delta));
+      document.getElementById('children-val').textContent = guestCounts.children;
+    }
+    const childText = guestCounts.children > 0
+      ? ', ' + guestCounts.children + ' Child' + (guestCounts.children > 1 ? 'ren' : '')
+      : '';
+    document.getElementById('summary-guests').textContent =
+      guestCounts.adults + ' Adult' + (guestCounts.adults > 1 ? 's' : '') + childText;
+  }
+
+  // ── PROMO CODE ──
+  function applyPromo() {
+    const code = document.getElementById('promo-input').value.trim().toUpperCase();
+    if (code === 'AURA10') {
+      alert('Promo code applied! 10% discount added.');
+    } else if (code === '') {
+      alert('Please enter a promo code.');
+    } else {
+      alert('Invalid promo code. Try again.');
+    }
+  }
+
+  // ── PAYMENT HANDLER ──
+    
+   async function handlePayment() {
+        console.log('1. handlePayment started');
+
+        // Check nights
+        const nights = window.totalNights || 0;
+        console.log('2. Nights:', nights);
+        if (nights === 0) {
+            alert('Please select valid check-in and check-out dates.');
+            return;
+        }
+
+        // Check nationality and ID fields exist
+        const nationalityEl = document.getElementById('field-nationality');
+        const idTypeEl = document.getElementById('field-idtype');
+        console.log('3. nationalityEl:', nationalityEl, '| idTypeEl:', idTypeEl);
+
+        if (!nationalityEl || !idTypeEl) {
+            console.error('field-nationality or field-idtype not found in HTML');
+            alert('Page error — form fields missing. Please refresh.');
+            return;
+        }
+
+        const nationality = nationalityEl.value;
+        const idType = idTypeEl.value;
+        console.log('4. nationality:', nationality, '| idType:', idType);
+
+        if (!nationality || !idType) {
+            alert('Please select your Nationality and ID Type.');
+            return;
+        }
+
+        // Check guest data
+        const stored = JSON.parse(localStorage.getItem('aura_guest_data') || '{}');
+        console.log('5. stored email:', stored.email);
+
+        if (!stored.email) {
+            alert('Guest info missing. Please go back and fill the form.');
+            return;
+        }
+
+        // Safely get date values
+        const checkinEl = document.getElementById('checkin');
+        const checkoutEl = document.getElementById('checkout');
+        console.log('6. checkinEl:', checkinEl, '| checkoutEl:', checkoutEl);
+
+        const checkinVal = checkinEl ? checkinEl.value : '';
+        const checkoutVal = checkoutEl ? checkoutEl.value : '';
+        console.log('7. checkin:', checkinVal, '| checkout:', checkoutVal);
+
+        // Generate booking reference
+        const bookingRef = 'ASH-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+        console.log('8. bookingRef:', bookingRef);
+
+        // Store pending booking details
+        window.pendingBooking = {
+            bookingRef,
+            nationality,
+            idType,
+            totalAmount: window.totalAmount || 0,
+            totalNights: nights,
+            roomSelected: window.currentRoom ? window.currentRoom.name : '',
+            checkin: checkinVal,
+            checkout: checkoutVal
+        };
+
+        console.log('9. pendingBooking:', window.pendingBooking);
+
+        // Get pay button
+        const payBtn = document.querySelector('.pay-btn');
+        if (payBtn) {
+            payBtn.textContent = 'Opening Payment...';
+            payBtn.disabled = true;
+        }
+
+        // Open Paystack
+        try {
+            console.log('10. Opening Paystack...');
+
+            const handler = PaystackPop.setup({
+                key: 'pk_test_3ff9479c04ca14cc6edc4777f29ab593ae71a9d0', // ← your key here
+                email: stored.email,
+                amount: (window.totalAmount || 0) * 100,
+                currency: 'NGN',
+                ref: bookingRef,
+
+                metadata: {
+                    custom_fields: [
+                        {
+                            display_name: 'Guest Name',
+                            variable_name: 'guest_name',
+                            value: (stored.firstName || '') + ' ' + (stored.lastName || '')
+                        },
+                        {
+                            display_name: 'Room',
+                            variable_name: 'room',
+                            value: window.currentRoom ? window.currentRoom.name : ''
+                        },
+                        {
+                            display_name: 'Check-in',
+                            variable_name: 'checkin',
+                            value: checkinVal
+                        },
+                        {
+                            display_name: 'Check-out',
+                            variable_name: 'checkout',
+                            value: checkoutVal
+                        }
+                    ]
+                },
+
+                callback: function (response) {
+                    console.log('✅ Payment successful:', response.reference);
+                    onPaymentSuccess(response.reference);
+                },
+
+                onClose: function () {
+                    console.log('Popup closed without payment');
+                    if (payBtn) {
+                        payBtn.textContent = 'Make Payment';
+                        payBtn.disabled = false;
+                    }
+                }
+            });
+
+            handler.openIframe();
+            console.log('11. ✅ Paystack popup opened');
+
+        } catch (err) {
+            console.error('Paystack setup error:', err);
+            alert('Could not open payment. Error: ' + err.message);
+            if (payBtn) {
+                payBtn.textContent = 'Make Payment';
+                payBtn.disabled = false;
+            }
+        }
+    }
+
+  // ── PAYMENT SUCCESS CALLBACK ──
+  async function onPaymentSuccess(paystackReference) {
+        console.log('✅ Payment successful:', paystackReference);
+
+        const pending = window.pendingBooking;
+        const stored = JSON.parse(localStorage.getItem('aura_guest_data') || '{}');
+
+        // 1. Update Firebase
+        if (stored.bookingId && typeof window.confirmBookingInFirebase === 'function') {
+            await window.confirmBookingInFirebase(stored.bookingId, {
+                ...pending,
+                paystackReference: paystackReference,
+                status: 'paid',
+                paidAt: new Date().toISOString()
+            });
+            console.log('✅ Firebase updated');
+        }
+
+        // 2. Send confirmation email
+        if (typeof window.sendBookingConfirmation === 'function') {
+            await window.sendBookingConfirmation({
+                guestName: (stored.firstName || '') + ' ' + (stored.lastName || ''),
+                guestEmail: stored.email,
+                guestPhone: stored.phone,
+                bookingRef: pending.bookingRef,
+                roomName: pending.roomSelected,
+                checkin: pending.checkin,
+                checkout: pending.checkout,
+                totalNights: pending.totalNights,
+                totalAmount: pending.totalAmount,
+                guests: stored.guests || '1 Guest',
+                nationality: pending.nationality,
+                paystackRef: paystackReference
+            });
+            console.log('✅ Confirmation email sent');
+        }
+
+        // 3. Clear localStorage
+        localStorage.removeItem('aura_guest_data');
+
+        // 4. Show confirmation modal
+        document.getElementById('booking-ref').textContent = pending.bookingRef;
+        document.getElementById('modal').classList.add('show');
+    }
+
+  // ── PAYMENT CLOSED WITHOUT PAYING ──
+  function onPaymentClosed() {
+    console.log('Payment popup closed without payment');
+  }
+
+  // ── CLOSE MODAL ──
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+    window.location.href = '../index.html';
+  }
+
+  // ── INIT — THIS IS THE KEY PART ──
+  // Runs after ALL scripts above have loaded
+  window.addEventListener('load', function () {
+    console.log('--- Page fully loaded ---');
+    loadRoom();
+    loadGuestData();
+    calculateStay();
+  });
+    </script>
+</body>
+
+</html>

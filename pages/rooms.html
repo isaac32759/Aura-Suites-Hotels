@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms & Suites — Aura Suites Hotels</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="./index.html" class="nav-logo">
+      <span>Aura Suites</span>
+      <span>Hotels & Residences</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./rooms.html">Rooms</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="restaurant.html">Restaurant</a></li>
+      <li><a href="gym.html">Gym</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-nav">
+    <a href="./index.html">Home</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html">Book Now</a>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-tag">Accommodations</div>
+      <h1>Rooms & <em>Suites</em></h1>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <section style="padding-bottom: 0;">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;" class="reveal">
+      <button onclick="filterRooms('all')" id="filter-all" style="background:var(--gold);color:var(--dark);border:none;padding:10px 24px;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;">All</button>
+      <button onclick="filterRooms('suite')" id="filter-suite" style="background:transparent;color:var(--text-muted);border:1px solid rgba(201,168,76,0.3);padding:10px 24px;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;">Suites</button>
+      <button onclick="filterRooms('deluxe')" id="filter-deluxe" style="background:transparent;color:var(--text-muted);border:1px solid rgba(201,168,76,0.3);padding:10px 24px;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;">Deluxe</button>
+      <button onclick="filterRooms('classic')" id="filter-classic" style="background:transparent;color:var(--text-muted);border:1px solid rgba(201,168,76,0.3);padding:10px 24px;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;">Classic</button>
+    </div>
+  </section>
+
+  <section style="padding-top:40px;">
+    <div class="rooms-full-grid" id="rooms-grid">
+
+      <div class="room-full-card reveal" data-category="suite">
+        <img class="room-full-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80" alt="Presidential Suite" />
+        <div class="room-full-info">
+          <div class="room-full-type">Signature Suite</div>
+          <div class="room-full-name">Presidential Suite</div>
+          <div class="room-features">
+            <span class="room-feat"><span class="room-feat-icon">🛏️</span> King Bed</span>
+            <span class="room-feat"><span class="room-feat-icon">📐</span> 120 m²</span>
+            <span class="room-feat"><span class="room-feat-icon">🛁</span> Jacuzzi</span>
+            <span class="room-feat"><span class="room-feat-icon">🌆</span> City View</span>
+          </div>
+          <div class="room-full-actions">
+            <a href="contact.html" class="btn-primary" style="padding:12px 28px;font-size:10px;">Book Suite</a>
+            <a href="#" class="btn-outline" style="padding:12px 28px;font-size:10px;">View Details</a>
+          </div>
+        </div>
+        <div style="position:absolute;top:30px;right:30px;background:var(--gold);color:var(--dark);padding:8px 18px;font-size:12px;font-family:'Cormorant Garamond',serif;font-weight:600;">From ₦180,000</div>
+      </div>
+
+      <div class="room-full-card reveal" data-category="suite">
+        <img class="room-full-img" src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=900&q=80" alt="Executive Suite" />
+        <div class="room-full-info">
+          <div class="room-full-type">Executive Suite</div>
+          <div class="room-full-name">Executive Suite</div>
+          <div class="room-features">
+            <span class="room-feat"><span class="room-feat-icon">🛏️</span> King Bed</span>
+            <span class="room-feat"><span class="room-feat-icon">📐</span> 85 m²</span>
+            <span class="room-feat"><span class="room-feat-icon">🛁</span> Soaking Tub</span>
+            <span class="room-feat"><span class="room-feat-icon">🌆</span> Panoramic View</span>
+          </div>
+          <div class="room-full-actions">
+            <a href="contact.html" class="btn-primary" style="padding:12px 28px;font-size:10px;">Book Suite</a>
+            <a href="#" class="btn-outline" style="padding:12px 28px;font-size:10px;">View Details</a>
+          </div>
+        </div>
+        <div style="position:absolute;top:30px;right:30px;background:var(--gold);color:var(--dark);padding:8px 18px;font-size:12px;font-family:'Cormorant Garamond',serif;font-weight:600;">From ₦120,000</div>
+      </div>
+
+      <div class="room-full-card reveal" data-category="deluxe">
+        <img class="room-full-img" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=80" alt="Deluxe King" />
+        <div class="room-full-info">
+          <div class="room-full-type">Deluxe Room</div>
+          <div class="room-full-name">Deluxe King Room</div>
+          <div class="room-features">
+            <span class="room-feat"><span class="room-feat-icon">🛏️</span> King Bed</span>
+            <span class="room-feat"><span class="room-feat-icon">📐</span> 55 m²</span>
+            <span class="room-feat"><span class="room-feat-icon">🚿</span> Rain Shower</span>
+            <span class="room-feat"><span class="room-feat-icon">🌇</span> Pool View</span>
+          </div>
+          <div class="room-full-actions">
+            <a href="contact.html" class="btn-primary" style="padding:12px 28px;font-size:10px;">Book Room</a>
+            <a href="#" class="btn-outline" style="padding:12px 28px;font-size:10px;">View Details</a>
+          </div>
+        </div>
+        <div style="position:absolute;top:30px;right:30px;background:var(--gold);color:var(--dark);padding:8px 18px;font-size:12px;font-family:'Cormorant Garamond',serif;font-weight:600;">From ₦65,000</div>
+      </div>
+
+      <div class="room-full-card reveal" data-category="deluxe">
+        <img class="room-full-img" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900&q=80" alt="Deluxe Twin" />
+        <div class="room-full-info">
+          <div class="room-full-type">Deluxe Room</div>
+          <div class="room-full-name">Deluxe Twin Room</div>
+          <div class="room-features">
+            <span class="room-feat"><span class="room-feat-icon">🛏️</span> Twin Beds</span>
+            <span class="room-feat"><span class="room-feat-icon">📐</span> 50 m²</span>
+            <span class="room-feat"><span class="room-feat-icon">🚿</span> Rain Shower</span>
+            <span class="room-feat"><span class="room-feat-icon">🌇</span> Garden View</span>
+          </div>
+          <div class="room-full-actions">
+            <a href="contact.html" class="btn-primary" style="padding:12px 28px;font-size:10px;">Book Room</a>
+            <a href="#" class="btn-outline" style="padding:12px 28px;font-size:10px;">View Details</a>
+          </div>
+        </div>
+        <div style="position:absolute;top:30px;right:30px;background:var(--gold);color:var(--dark);padding:8px 18px;font-size:12px;font-family:'Cormorant Garamond',serif;font-weight:600;">From ₦60,000</div>
+      </div>
+
+      <div class="room-full-card reveal" data-category="classic">
+        <img class="room-full-img" src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=900&q=80" alt="Classic Twin" />
+        <div class="room-full-info">
+          <div class="room-full-type">Classic Room</div>
+          <div class="room-full-name">Classic Twin Room</div>
+          <div class="room-features">
+            <span class="room-feat"><span class="room-feat-icon">🛏️</span> Twin Beds</span>
+            <span class="room-feat"><span class="room-feat-icon">📐</span> 35 m²</span>
+            <span class="room-feat"><span class="room-feat-icon">🚿</span> Shower</span>
+            <span class="room-feat"><span class="room-feat-icon">🌿</span> Garden View</span>
+          </div>
+          <div class="room-full-actions">
+            <a href="contact.html" class="btn-primary" style="padding:12px 28px;font-size:10px;">Book Room</a>
+            <a href="#" class="btn-outline" style="padding:12px 28px;font-size:10px;">View Details</a>
+          </div>
+        </div>
+        <div style="position:absolute;top:30px;right:30px;background:var(--gold);color:var(--dark);padding:8px 18px;font-size:12px;font-family:'Cormorant Garamond',serif;font-weight:600;">From ₦45,000</div>
+      </div>
+
+      <div class="room-full-card reveal" data-category="classic">
+        <img class="room-full-img" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80" alt="Classic King" />
+        <div class="room-full-info">
+          <div class="room-full-type">Classic Room</div>
+          <div class="room-full-name">Classic King Room</div>
+          <div class="room-features">
+            <span class="room-feat"><span class="room-feat-icon">🛏️</span> King Bed</span>
+            <span class="room-feat"><span class="room-feat-icon">📐</span> 38 m²</span>
+            <span class="room-feat"><span class="room-feat-icon">🚿</span> Shower</span>
+            <span class="room-feat"><span class="room-feat-icon">🌆</span> City View</span>
+          </div>
+          <div class="room-full-actions">
+            <a href="contact.html" class="btn-primary" style="padding:12px 28px;font-size:10px;">Book Room</a>
+            <a href="#" class="btn-outline" style="padding:12px 28px;font-size:10px;">View Details</a>
+          </div>
+        </div>
+        <div style="position:absolute;top:30px;right:30px;background:var(--gold);color:var(--dark);padding:8px 18px;font-size:12px;font-family:'Cormorant Garamond',serif;font-weight:600;">From ₦50,000</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Aura Suites</div>
+        <div class="footer-brand-sub">Hotels & Residences</div>
+        <p class="footer-desc">Where world-class luxury meets Nigerian hospitality.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms & Suites</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="restaurant.html">Restaurant</a></li>
+          <li><a href="gym.html">Fitness Centre</a></li>
+          <li><a href="#">Spa</a></li>
+          <li><a href="#">Events</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact Us</h4>
+        <p>3 Luxury Boulevard<br>Victoria Island, Lagos</p><br>
+        <a href="tel:+2348000000000">+234 800 000 0000</a><br>
+        <a href="mailto:hello@aurasuites.ng">hello@aurasuites.ng</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Aura Suites Hotels & Residences.</div>
+      <div class="footer-socials">
+        <a href="#">f</a><a href="#">in</a><a href="#">ig</a><a href="#">𝕏</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-btn" href="https://wa.me/2347034392435?text=Hello%20Aura%20Suites!" target="_blank" rel="noopener noreferrer">
+    <div class="whatsapp-tooltip">Chat with our concierge</div>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function filterRooms(category) {
+      const cards = document.querySelectorAll('#rooms-grid .room-full-card');
+      const buttons = document.querySelectorAll('[id^="filter-"]');
+      buttons.forEach(btn => {
+        btn.style.background = 'transparent';
+        btn.style.color = 'var(--text-muted)';
+      });
+      document.getElementById('filter-' + category).style.background = 'var(--gold)';
+      document.getElementById('filter-' + category).style.color = 'var(--dark)';
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
